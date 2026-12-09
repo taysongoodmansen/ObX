@@ -7,3 +7,4 @@ The Design section explains my choices and reasons why I did certain things.
 - [Roadmap](docs/design/roadmap.md)
 - [Problem fixed](docs/design/problem-fixed.md)
 - [Permissions and packages](docs/design/permissions-and-packages.md)
+- [Permissions and packages](docs/design/restarting.md)

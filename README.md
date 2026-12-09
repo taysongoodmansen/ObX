@@ -130,3 +130,4 @@ See the [documentation index](docs/index.md) for the full documentation.
 - [Roadmap](docs/design/roadmap.md)
 - [Problem fixed](docs/design/problem-fixed.md)
 - [Permissions and packages](docs/design/permissions-and-packages.md)
+- [Permissions and packages](docs/design/restarting.md)

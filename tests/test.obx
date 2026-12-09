@@ -1,10 +1,27 @@
-my_list = [0,1,5,7]
-parent.variable = 17
+<permissions>{
+    create_solid
+}
+<require>{
+	default_surface {name="default_surface",interface="StdSurf v1"}
+}
+<provide>{
+	@interface="StdToolbar v1"
+	@perm all self
+	run reset() : reset
+	run add_widget(widget) : widgets.add_widget
+	run remove_widget(widget) : widgets.remove_widget
+	read widgets : widgets.widgets
+	read widget : widgets.Cwidget
+	listen resetting : Ereset
+}
 
-print(my_list[2]+parent.variable)
+//init
+deco = <pointer>{default_surface}
+deco.inactive.enabled = False
+...
 
-teams["TeamA"] = ["Jerry","Bob","Sarah"]
-teams["TeamB"] = ["Sally","Kendra"]
-teams["TeamC"] = ["David","Aly","Bill","Ruth"]
+reset = () <code:C>{
+	...
+}
 
-print(teams["TeamC"][1])
+<include>{widgets.obx}

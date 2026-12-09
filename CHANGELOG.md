@@ -1,2 +1,6 @@
-## 0.0.1 - November 12, 2026
+# Changelog
+
+## 0.0.2 - 2026-12-08
+Restarting on initial code
+
 Initial Git initialization

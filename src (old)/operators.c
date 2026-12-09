@@ -28,6 +28,7 @@ bool is_operator(const char *token)
 char short_type(const char* val)
 {
 	char* type = detect_type(val);
+	printf("short type of %s for %s\n",type,val);
 
 	if (strcmp(type, "integer") == 0) return 'i';
 	if (strcmp(type, "float") == 0) return 'f';
@@ -171,8 +172,10 @@ ObXValue run_operation(
 		{
 			if (btype == 'c')
 				printf("(+) Joining two collections\n");
+				//TODO joining
 			else
 				printf("(+) Appending list\n");
+				//TODO appending
 
 			return nt;
 		}
@@ -311,7 +314,7 @@ ObXValue run_operation(
 		}
 		else if (atype == 'c')
 		{
-			// TODO: Compare collection sizes and elements.
+			// TODO Compare collection sizes and elements
 			result = false;
 		}
 		else
@@ -388,6 +391,7 @@ ObXValue run_operation(
 
 			res = strstr(left, right) != NULL;
 			printf("(contains) contains with two strings\n");
+			//TODO string contains
 		}
 		else if (atype == 'c')
 		{
@@ -400,6 +404,7 @@ ObXValue run_operation(
 				idx++;
 			}
 			printf("(contains) contains with a collection and a thing\n");
+			//TODO collection contains
 		}
 		else
 		{
@@ -419,6 +424,7 @@ ObXValue run_operation(
 			return nt;
 		}
 
+		//TODO Starts
 		printf("(starts) starts with two strings\n");
 	}
 
@@ -440,6 +446,7 @@ ObXValue run_operation(
 		}
 
 		printf("(?) filter with thing and bool\n");
+		//TODO finish
 		if (strcmp(b[0],"True")==0){
 		    snprintf(output.value, sizeof(output.value), "%s", a[0]);
             snprintf(output.type, sizeof(output.type), "%s", detect_type(a[0]));

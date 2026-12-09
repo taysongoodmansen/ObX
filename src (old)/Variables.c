@@ -37,6 +37,7 @@ int is_num(const char value[128]) {
 
 char *detect_type(const char value[128])
 {
+    printf("detecting type of %s\n",value);
     if (contains("\"", value))
     {
         return "string";
@@ -246,8 +247,14 @@ void assign_collection(const char *parent,char tokens[128][128],const int leftbr
         {
             if (entry_start >= i)
             {
-                return_error("Collection entry cannot be empty");
-                return;
+                if (entry_start >= i)
+                    {
+                        if (index_count == 0 && i == rightbrac)
+                            return;
+    
+                        return_error("Collection entry cannot be empty");
+                        return;
+                    }
             }
 
             // Find a dictionary separator at the current level.
