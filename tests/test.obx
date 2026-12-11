@@ -1,8 +1,4 @@
-age = 35
-age += 17
 name = "jerry"
-message = "hi " + name
-n1 = n2 * n3 + n4 * 7
-func = (a,b,c)<code:C>{
-    code_goes_here
-}
+age = 35
+height = 192.17
+is_emplyed = True

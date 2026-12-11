@@ -12,6 +12,14 @@ int file_depth = 0;
 //== != >= <= ** // !> ->
 bool symbol_split(char *token, char current){
     int token_len = strlen(token);
+    if (current == '.'){
+        if (token_len > 0&&token[token_len-1]!='.'){
+            return false;
+        }
+        else{
+            return_error("A '.' was given nothing to access");
+        }
+    }
     if (token_len == 1){
         char prev = token[0];
         if (current == '='&&(prev == '='||prev=='!'||prev=='>'||prev=='<'||prev=='+'||prev=='-'||prev=='*'||prev=='/')){
@@ -65,7 +73,7 @@ void process_file(FILE* file){
             }
             else{
                 split = symbol_split(token,current);
-                prev_was_varchar = false;
+                prev_was_varchar = (current == '.');
             }
         }
         if (current == '"'){

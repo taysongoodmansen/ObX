@@ -11,3 +11,4 @@
 - 2026-11-20 21:02:10 MST — Packages and permissions documentation
 - 2026-11-21 09:44:37 MST — Doc overviews
 - 2026-12-10 18:10:23 MST — Token typing
+- 2026-12-11 16:07:20 MST — Basic Value typing

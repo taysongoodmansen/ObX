@@ -38,27 +38,21 @@ void return_notice(const char *format, ...);
 
 #ifndef ObXValues
 #define ObXValues
-
-// Forward declarations
 typedef struct ObXCollection ObXCollection;
 typedef struct ObXEvent ObXEvent;
 typedef struct ObXObject ObXObject;
 typedef struct ObXCode ObXCode;
-
-// Value types
 typedef enum {
-    T_Null,
-    T_Int,
-    T_Flo,
-    T_Str,
-    T_Obj,
-    T_Col,
-    T_Cod,
-    T_Ev,
-    T_Bol
+    V_Null,
+    V_Int,
+    V_Flo,
+    V_Str,
+    V_Obj,
+    V_Col,
+    V_Cod,
+    V_Ev,
+    V_Bol
 } ObXValueType;
-
-// ObXValue
 typedef struct ObXValue {
     ObXValueType Type;
 
@@ -101,11 +95,11 @@ typedef struct {
 } ObXToken;
 
 void process_Rtokens(char Rtokens[][MX_STR], int token_count);
-
+int composition_type(const char *token);
 #endif
 
 
 #ifndef Variables
 #define Variables
-
+ObXValue create_ObXValue(const char* token);
 #endif

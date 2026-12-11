@@ -4,11 +4,18 @@
 
 const char* ObXTokenType_DebugPrint[] = {"Variable","Value","Delimitier","Dictator","Operator","Equals","Metadata","Seperator"};
 
-int composition_type(char *token) {
+int composition_type(const char *token) {
     int len = strlen(token);
+    int pc = 0 ;
     for (int i = 0; i < len; i++) {
         unsigned char c = (unsigned char)token[i];
-
+        if (c=='.'){
+            pc++;
+            if (pc>1){
+                return 2;
+            }
+            continue;
+        }
         if (isalpha(c)) {
             return 2;
         } else if (!isdigit(c)) {
@@ -43,6 +50,9 @@ void process_Rtokens(char Rtokens[][MX_STR],int token_count){
             }
             dict_count--;
         }
+        else if (i>0&&Rtokens[i-1][0]=='@'){
+            type = T_Met;
+        }
         else if (token[1] == '\0' && strchr("(){}[]", token[0]) != NULL) {
             type = T_Del;
         }
@@ -67,17 +77,26 @@ void process_Rtokens(char Rtokens[][MX_STR],int token_count){
                         }
                     }
                 }
+                else if (token[0]=='@'){
+                    include = false;
+                }
                 else{type = T_Op;}
             }
             else if (comp == 1){
                 type = T_Val;
             }
             else if (comp == 2){
-                type = T_Var;
+                if (strcmp(token,"True")==0||strcmp(token,"False")==0){
+                    type = T_Val;
+                }
+                else {type = T_Var;}
             }
         }
         if (include){
             printf("type: %s\n",ObXTokenType_DebugPrint[type]);
+            if (type == T_Val){
+                create_ObXValue(token);
+            }
         }
         else{printf("Ignore\n");}
     }
