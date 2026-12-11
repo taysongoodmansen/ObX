@@ -9,15 +9,38 @@ int line_number = 0;
 char current_file[MX_STR];
 
 int file_depth = 0;
+//== != >= <= ** // !> ->
+bool symbol_split(char *token, char current){
+    int token_len = strlen(token);
+    if (token_len == 1){
+        char prev = token[0];
+        if (current == '='&&(prev == '='||prev=='!'||prev=='>'||prev=='<'||prev=='+'||prev=='-'||prev=='*'||prev=='/')){
+            return false;
+        }
+        if (current == '>'&&(prev=='!'||prev=='-')){
+            return false;
+        }
+        if (prev == '*'||current=='*'){
+            return false;
+        }
+        if (prev == '/'||current=='/'){
+            return false;
+        }
+        return true;
+    }
+    return true;
+}
 
 void process_file(FILE* file){
     int current;
     
-    char tokens[MX_GE][MX_STR];
+    char Rtokens[MX_GE][MX_STR];
     int token_count = 0;
     
     bool in_string = false;
     bool in_block = false;
+    bool in_parenthesis = false;
+    bool in_comment = false;
     
     char token[MX_STR];
     strcmp(token,"");
@@ -26,31 +49,31 @@ void process_file(FILE* file){
 
     while ((current = fgetc(file)) != EOF)
     {
-        if (current == '\n')
-        {
-            line_number++;
-        }
 
         printf("%c", current);
         
         bool split = false;
         bool include = true;
-        if (current == ' '||current == '\n'||current == '\t'){
-            split = true;
-            include = false;
+        if (!in_string){
+            if (current == ' '||current == '\n'||current == '\t'){
+                split = true;
+                include = false;
+            }
+            if (varchar(current)){
+                split = !prev_was_varchar;
+                prev_was_varchar = true;
+            }
+            else{
+                split = symbol_split(token,current);
+                prev_was_varchar = false;
+            }
         }
-        if (varchar(current)){
-            split = !prev_was_varchar;
-            prev_was_varchar = true;
+        if (current == '"'){
+            in_string = !in_string;
         }
-        else{
-            split = true;
-            prev_was_varchar = false;
-        }
-        
         if (split){
             if (strcmp(token,"")&&strcmp(token," ")&&strcmp(token,"\t")){
-                strcpy(tokens[token_count],token);
+                strcpy(Rtokens[token_count],token);
                 token_count++;
                 strcpy(token,"");
             }
@@ -61,16 +84,23 @@ void process_file(FILE* file){
             tmp[1] = '\0';
             strcat(token,tmp);
         }
+        if (current == '\n')
+        {
+            process_Rtokens(Rtokens,token_count);
+            token_count = 0;
+            line_number++;
+        }
     }
     if (strcmp(token,"")){
         if (strcmp(token,"")&&strcmp(token," ")&&strcmp(token,"\t")){
-            strcpy(tokens[token_count],token);
+            strcpy(Rtokens[token_count],token);
             token_count++;
             strcpy(token,"");
         }
     }
-    for (int i = 0;i<token_count;i++){
-        printf("\n%d: %s",i,tokens[i]);
+    if (token_count>0){
+        process_Rtokens(Rtokens,token_count);
+        token_count = 0;
     }
 
     fclose(file);

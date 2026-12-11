@@ -1,27 +1,8 @@
-<permissions>{
-    create_solid
+age = 35
+age += 17
+name = "jerry"
+message = "hi " + name
+n1 = n2 * n3 + n4 * 7
+func = (a,b,c)<code:C>{
+    code_goes_here
 }
-<require>{
-	default_surface {name="default_surface",interface="StdSurf v1"}
-}
-<provide>{
-	@interface="StdToolbar v1"
-	@perm all self
-	run reset() : reset
-	run add_widget(widget) : widgets.add_widget
-	run remove_widget(widget) : widgets.remove_widget
-	read widgets : widgets.widgets
-	read widget : widgets.Cwidget
-	listen resetting : Ereset
-}
-
-//init
-deco = <pointer>{default_surface}
-deco.inactive.enabled = False
-...
-
-reset = () <code:C>{
-	...
-}
-
-<include>{widgets.obx}
